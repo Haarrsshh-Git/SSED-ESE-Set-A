@@ -55,12 +55,17 @@
       "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "single" } },
       "targets": [
         {
-          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"bookstore\", container!=\"\", container!=\"POD\"}[5m])) by (pod)",
-          "legendFormat": "{{pod}}",
+          "expr": "sum(rate(process_cpu_user_seconds_total{job=\"bookstore-backend\"}[5m])) + sum(rate(process_cpu_system_seconds_total{job=\"bookstore-backend\"}[5m]))",
+          "legendFormat": "Backend CPU (process)",
           "refId": "A"
+        },
+        {
+          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"bookstore\", container!=\"\", container!=\"POD\"}[5m])) by (pod)",
+          "legendFormat": "{{pod}} (container, if available)",
+          "refId": "B"
         }
       ],
-      "title": "Backend/Namespace CPU Usage",
+      "title": "Backend CPU Usage",
       "type": "timeseries"
     },
     {
@@ -69,7 +74,7 @@
         "defaults": {
           "color": { "mode": "thresholds" },
           "mappings": [
-            { "options": { "0": { "color": "red", "text": "Not Ready" }, "1": { "color": "green", "text": "Ready" } }, "type": "value" }
+            { "options": { "0": { "color": "red", "text": "Down" }, "1": { "color": "green", "text": "Up" } }, "type": "value" }
           ],
           "thresholds": { "mode": "absolute", "steps": [ { "color": "red", "value": null }, { "color": "green", "value": 1 } ] }
         },
@@ -80,8 +85,8 @@
       "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
       "targets": [
         {
-          "expr": "sum(kube_pod_status_ready{namespace=\"bookstore\", condition=\"true\", pod=~\"backend.*\"})",
-          "legendFormat": "Ready backend pods",
+          "expr": "sum(up{job=\"bookstore-backend\"})",
+          "legendFormat": "Backend targets up",
           "refId": "A"
         }
       ],

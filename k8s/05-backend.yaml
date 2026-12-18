@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: haarrsshh/bookstore-backend:latest
+          image: haarrsshh/bookstore-backend:1.0.0
           imagePullPolicy: Always
           ports:
             - containerPort: 3000

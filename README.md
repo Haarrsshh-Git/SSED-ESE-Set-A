@@ -223,7 +223,7 @@ Create in Grafana (Alerting -> Alert rules -> New alert rule):
 - **Query (A):**
   ```promql
   (
-    sum(rate(http_requests_total{status_code=~"5.."}[5m]))
+    (sum(rate(http_requests_total{status_code=~"5.."}[5m])) or vector(0))
     /
     clamp_min(sum(rate(http_requests_total[5m])), 0.001)
   ) * 100
@@ -231,7 +231,7 @@ Create in Grafana (Alerting -> Alert rules -> New alert rule):
 - **Condition:** IS ABOVE 5
 - **Evaluation:** every 1m, **for** 2m (pending period = 2 consecutive minutes)
 - **No data state:** OK (prevents false alerts when there is no traffic)
-- **Minimum-traffic note:** `clamp_min(..., 0.001)` avoids division-by-zero and keeps the ratio stable when traffic is near zero; combined with `No data = OK`, this avoids false alerts during idle periods.
+- **Minimum-traffic note:** `or vector(0)` returns 0 (not "no data") when there are no 5xx series; `clamp_min(..., 0.001)` avoids division-by-zero. Combined with `No data = OK`, this avoids false alerts during idle/low-traffic periods.
 
 **Demo tip:** temporarily add a test endpoint that returns 500 and generate traffic, or lower the threshold to 0.1% during demonstration, then restore to 5%.
 
