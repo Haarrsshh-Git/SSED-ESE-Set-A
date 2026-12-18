@@ -1,7 +1,7 @@
 # Submission details
 
-- **Name:** <YOUR FULL NAME>
-- **University Roll No:** <YOUR ROLL NUMBER>
+- **Name:** Harsh Kumar Mishra
+- **University Roll No:** 2400291520113
 - **GitHub repo (fork):** https://github.com/Haarrsshh-Git/SSED-ESE-Set-A
 - **Docker Hub images:**
   - Backend: https://hub.docker.com/r/haarrsshh/bookstore-backend (`haarrsshh/bookstore-backend:1.0.0`)
